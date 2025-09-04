@@ -1,10 +1,6 @@
 name: CI
 
-on:
-  push:
-    branches: [master, next]
-  pull_request:
-    branches: [master, next]
+on: push
 
 env:
   NODE_VERSION: "22"
@@ -12,7 +8,7 @@ env:
 jobs:
   lint:
     name: Check linting problems
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +26,7 @@ jobs:
 
   unit-testing:
     name: Run unit testing
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     strategy:
       matrix:

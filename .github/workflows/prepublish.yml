@@ -1,8 +1,6 @@
 name: Prepare publication
 
-on:
-  push:
-    branches: [master]
+on: push
 
 env:
   NODE_VERSION: "22"
@@ -11,7 +9,7 @@ jobs:
   deploy-demo:
     if: github.repository_owner == 'zestedesavoir'
     name: Deploy the live demo
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
